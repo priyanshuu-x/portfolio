@@ -107,9 +107,9 @@ body::after {
 .lattu-orbit { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: orbit 32s linear infinite; list-style: none; margin: 0; padding: 0; }
 .lattu-card { position: absolute; width: 200px; height: 118px; left: -100px; top: 10px;
   transform: rotateY(calc(var(--i) * 72deg)) translateZ(var(--R)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.lattu-stage:hover .lattu-orbit, .lattu-stage:focus-within .lattu-orbit,
-.lattu-stage:hover .lattu-spin, .lattu-stage:focus-within .lattu-spin,
-.lattu-stage:hover .lattu-figure, .lattu-stage:focus-within .lattu-figure { animation-play-state: paused; }
+.lattu-stage:not(.is-js):hover .lattu-orbit, .lattu-stage:not(.is-js):focus-within .lattu-orbit,
+.lattu-stage:not(.is-js):hover .lattu-spin, .lattu-stage:not(.is-js):focus-within .lattu-spin,
+.lattu-stage:not(.is-js):hover .lattu-figure, .lattu-stage:not(.is-js):focus-within .lattu-figure { animation-play-state: paused; }
 .lattu-spin { animation: spin-stripes .5s linear infinite; }
 @keyframes orbit { to { transform: rotateY(-360deg); } }
 @keyframes spin-stripes { to { transform: translateX(-24px); } }
@@ -162,8 +162,10 @@ body::after {
   .deck[data-deck="done"] > :hover ~ * { transform: translateX(8px) rotate(3.5deg); }
 }
 
-/* lattu: when script drives the orbit, the CSS spin steps aside */
-.lattu-stage.is-js .lattu-orbit { animation: none; }
+/* lattu: when script drives the orbit and the stripes, the CSS spin steps aside; the stage can be grabbed and flicked */
+.lattu-stage.is-js .lattu-orbit, .lattu-stage.is-js .lattu-spin { animation: none; }
+.lattu-stage.is-js, .lattu-figure.is-flickable { touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.lattu-stage.is-js.is-grabbing, .lattu-stage.is-js.is-grabbing *, .lattu-figure.is-flickable.is-grabbing { cursor: grabbing; }
 
 /* agent replies type out */
 .type-caret { display: inline-block; margin-left: 1px; animation: blink 1s steps(1) infinite; }
