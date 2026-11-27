@@ -174,17 +174,27 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ---------------- Achievement and education: two tickets ---------------- */}
+        {/* ---------------- Achievements and education: three tickets ---------------- */}
+        {/* achievement text is word for word from the resume, with the same lead in bold */}
         <section className="bg-mor">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-2 lg:px-16">
+          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-16 md:grid-cols-2 lg:grid-cols-3 lg:px-16">
             {[
-              { hi: "उपलब्धि", en: "Achievement", t: "Flipkart GRiD 8.0", s: "AI Engineering Track", d: "Cleared rounds 1 to 3 of a national engineering challenge: profile screening, a proctored coding assessment and a business case-study round." },
-              { hi: "शिक्षा", en: "Education", t: "Bennett University", s: "B.Tech, Computer Science and Engineering", d: "Expected May 2027. Greater Noida, India." },
+              {
+                hi: "उपलब्धि", en: "Achievement", t: "Flipkart GRiD 8.0",
+                d: <><strong>National Semi-Finalist</strong>, Flipkart GRiD 8.0 — AI Engineering Track, a national-level engineering challenge, advancing through profile screening, a proctored coding assessment, and a business case-study round.</>,
+              },
+              {
+                hi: "उपलब्धि", en: "Achievement", t: "Naukri Campus Young Turks 2026",
+                d: <><strong>Scored 99.04 percentile</strong> in Naukri Campus Young Turks 2026 (presented by HCLTech), India’s largest skill contest, earning a Certificate of Merit.</>,
+              },
+              {
+                hi: "शिक्षा", en: "Education", t: "Bennett University", wide: true,
+                d: <><strong>B.Tech, Computer Science and Engineering</strong>. Expected May 2027.</>,
+              },
             ].map((c) => (
-              <div key={c.t} className="ticket bg-kagaz py-7 pl-10 pr-7">
+              <div key={c.t} className={`ticket bg-kagaz py-7 pl-10 pr-7 ${c.wide ? "md:col-span-2 lg:col-span-1" : ""}`}>
                 <p className="font-semibold text-sindoor"><span lang="hi">{c.hi}</span>, {c.en.toLowerCase()}</p>
-                <h3 className="mt-1 font-display text-3xl font-black">{c.t}</h3>
-                <p className="mt-1 font-semibold">{c.s}</p>
+                <h3 className="mt-1 font-display text-[1.7rem] font-black leading-tight">{c.t}</h3>
                 <p className="mt-3 text-[0.97rem]">{c.d}</p>
               </div>
             ))}
