@@ -77,7 +77,7 @@ export function Lotus({ className = "", style }: { className?: string; style?: C
 }
 
 /** The pop-art starburst behind a figure; children are centred on top. */
-export function Starburst({ points = 16, fill = "#E0287E", rim = "#36C5D6", className = "", children }: { points?: number; fill?: string; rim?: string; className?: string; children?: ReactNode }) {
+export function Starburst({ points = 16, fill = "#E0287E", rim = "#36C5D6", className = "", turn = false, children }: { points?: number; fill?: string; rim?: string; className?: string; turn?: boolean; children?: ReactNode }) {
   const poly = Array.from({ length: points * 2 }, (_, i) => {
     const a = (Math.PI * i) / points - Math.PI / 2;
     const r = i % 2 ? 36 : 50;
@@ -85,8 +85,11 @@ export function Starburst({ points = 16, fill = "#E0287E", rim = "#36C5D6", clas
   }).join(",");
   return (
     <div className={`relative grid place-items-center ${className}`}>
-      <div className="absolute inset-0" style={{ clipPath: `polygon(${poly})`, background: rim }} />
-      <div className="absolute inset-[6px]" style={{ clipPath: `polygon(${poly})`, background: fill }} />
+      {/* with `turn`, the spiky layers rotate slowly behind still text */}
+      <div className={`absolute inset-0 ${turn ? "burst-turn" : ""}`}>
+        <div className="absolute inset-0" style={{ clipPath: `polygon(${poly})`, background: rim }} />
+        <div className="absolute inset-[6px]" style={{ clipPath: `polygon(${poly})`, background: fill }} />
+      </div>
       <div className="relative text-center">{children}</div>
     </div>
   );

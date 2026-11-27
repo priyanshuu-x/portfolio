@@ -5,6 +5,8 @@ import TruckSign from "@/components/TruckSign";
 import AgentDemo from "@/components/AgentDemo";
 import HeroName from "@/components/motion/HeroName";
 import ProjectDeck from "@/components/motion/ProjectDeck";
+import PopIn from "@/components/motion/PopIn";
+import CountUp from "@/components/motion/CountUp";
 import { about, projects, skills } from "@/lib/content";
 
 const nav = [
@@ -73,33 +75,34 @@ export default function Home() {
         <LattuHub />
 
         {/* ---------------- About: the postage stamp ---------------- */}
-        <section id="about" className="sunburst-panna scroll-mt-14">
+        <section id="about" className="sunburst-panna scroll-mt-14 overflow-hidden">
+          {/* stamp and starburst pop on their own, since on phones the starburst sits a screen lower */}
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-[1.25fr_0.75fr] lg:px-16">
-            <div className="stamp bg-haldi">
+            <PopIn><div className="pop-stamp stamp bg-haldi">
               <div className="border-[3px] border-kajal bg-kagaz p-7 md:p-9">
                 <Heading hi="परिचय" en="About me" tone="dark" />
                 <p className="mt-5 max-w-[62ch]">{about.text}</p>
                 <dl className="mt-6 grid gap-3">
-                  {about.facts.map((f) => (
-                    <div key={f.k} className="grid gap-x-4 border-t-2 border-kajal/25 pt-3 sm:grid-cols-[8rem_1fr]">
+                  {about.facts.map((f, i) => (
+                    <div key={f.k} className="pop-row grid gap-x-4 border-t-2 border-kajal/25 pt-3 sm:grid-cols-[8rem_1fr]" style={{ ["--i" as string]: i }}>
                       <dt className="font-bold text-sindoor">{f.k}</dt>
                       <dd>{f.v}</dd>
                     </div>
                   ))}
                 </dl>
               </div>
-            </div>
-            <Starburst className="mx-auto aspect-square w-full max-w-[20rem]">
-              <p className="poster-type text-haldi text-[4.5rem]">19/19</p>
+            </div></PopIn>
+            <PopIn><Starburst turn className="pop-burst mx-auto aspect-square w-full max-w-[20rem]">
+              <p className="poster-type text-haldi text-[4.5rem]"><CountUp to={19} of={19} /></p>
               <p className="mx-auto mt-3 max-w-[12rem] font-semibold leading-snug text-kagaz">adversarial eval cases passed, with zero wrong refunds</p>
-            </Starburst>
+            </Starburst></PopIn>
           </div>
         </section>
 
         {/* ---------------- Skills: printed paper with block-print borders ---------------- */}
         <section id="skills" className="scroll-mt-14 bg-kagaz">
           <BlockPrint id="skills-top" className="block h-7 border-y-[3px] border-kajal" />
-          <div className="mx-auto max-w-6xl px-5 py-20 lg:px-16">
+          <PopIn className="mx-auto max-w-6xl px-5 py-20 lg:px-16">
             <Heading hi="हुनर" en="Skills" tone="dark" />
             <div className="mt-10 grid gap-6 md:grid-cols-6">
               {skills.map((g, i) => {
@@ -110,18 +113,18 @@ export default function Home() {
                   "bg-panna text-kagaz md:col-span-3",
                 ][i];
                 return (
-                  <div key={g.title} className={`inked p-6 ${look}`}>
+                  <div key={g.title} className={`pop-card inked p-6 ${look}`} style={{ ["--i" as string]: i }}>
                     <h3 className="font-display text-xl font-extrabold">{g.title}</h3>
                     <ul className="mt-4 flex flex-wrap gap-2">
-                      {g.tags.map((t) => (
-                        <li key={t} className="rounded-md border-2 border-kajal bg-kagaz px-2.5 py-0.5 text-[0.92rem] font-semibold text-kajal">{t}</li>
+                      {g.tags.map((t, j) => (
+                        <li key={t} style={{ ["--c" as string]: i, ["--i" as string]: j }} className="pop-tag rounded-md border-2 border-kajal bg-kagaz px-2.5 py-0.5 text-[0.92rem] font-semibold text-kajal">{t}</li>
                       ))}
                     </ul>
                   </div>
                 );
               })}
             </div>
-          </div>
+          </PopIn>
           <BlockPrint id="skills-bottom" className="block h-7 border-y-[3px] border-kajal" />
         </section>
 

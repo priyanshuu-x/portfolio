@@ -171,6 +171,41 @@ body::after {
 .type-caret { display: inline-block; margin-left: 1px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
+/* About and Skills: a one-time entrance when the section scrolls in (PopIn flips data-pop), then
+   only small touches stay: a slowly turning starburst and tags that bounce under the mouse */
+@media (prefers-reduced-motion: no-preference) {
+  [data-pop="ready"] :is(.pop-stamp, .pop-row, .pop-burst, .pop-card, .pop-tag) { opacity: 0; }
+  [data-pop="in"] .pop-stamp { animation: pop-slap .75s cubic-bezier(.2, .9, .3, 1) both; }
+  [data-pop="in"] .pop-row { animation: pop-row .5s cubic-bezier(.2, 1.2, .4, 1) both; animation-delay: calc(.45s + var(--i) * 90ms); }
+  [data-pop="in"] .pop-burst { animation: pop-burst .8s cubic-bezier(.2, 1.5, .45, 1) .5s both; }
+  [data-pop="in"] .pop-card { animation: pop-drop .6s cubic-bezier(.25, 1.4, .5, 1) both; animation-delay: calc(var(--i) * 120ms); }
+  [data-pop="in"] .pop-card:nth-child(odd) { --tilt: -3deg; }
+  [data-pop="in"] .pop-card:nth-child(even) { --tilt: 3deg; }
+  [data-pop="in"] .pop-tag { animation: pop-tag .38s cubic-bezier(.2, 1.6, .5, 1) both; animation-delay: calc(var(--c) * 120ms + 450ms + var(--i) * 35ms); }
+  .burst-turn { animation: burst-turn 60s linear infinite; }
+  @media (hover: hover) {
+    [data-pop="done"] .pop-tag:hover { animation: tag-bounce .45s cubic-bezier(.3, 1.7, .5, 1); }
+  }
+}
+@keyframes pop-slap {
+  0% { opacity: 0; transform: translateY(-20px) scale(1.35) rotate(-8deg); }
+  45% { opacity: 1; transform: scale(.97) rotate(1deg); }
+  60% { transform: translateX(-4px) rotate(-.5deg); }
+  75% { transform: translateX(4px); }
+  88% { transform: translateX(-2px); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pop-row { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+@keyframes pop-burst { from { opacity: 0; transform: scale(0) rotate(-120deg); } to { opacity: 1; transform: none; } }
+@keyframes pop-drop {
+  0% { opacity: 0; transform: translateY(-48px) rotate(var(--tilt, 0deg)) scale(1.06); }
+  60% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes pop-tag { 0% { opacity: 0; transform: scale(0); } 70% { opacity: 1; transform: scale(1.15); } 100% { opacity: 1; transform: none; } }
+@keyframes tag-bounce { 0%, 100% { transform: none; } 40% { transform: translateY(-4px) rotate(-3deg); } }
+@keyframes burst-turn { to { transform: rotate(360deg); } }
+
 @media (prefers-reduced-motion: reduce) {
   .stamp-in, .hop-on, .type-caret { animation: none !important; }
   .deck > * { transition: none !important; transform: none !important; }
