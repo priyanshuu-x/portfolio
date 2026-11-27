@@ -76,3 +76,52 @@ body::after {
   -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 97%, #000) 0 0 / 100% 22px repeat-y, linear-gradient(#000 0 0) 14px 0 / calc(100% - 14px) 100% no-repeat;
   mask: radial-gradient(circle 8px at 0 50%, #0000 97%, #000) 0 0 / 100% 22px repeat-y, linear-gradient(#000 0 0) 14px 0 / calc(100% - 14px) 100% no-repeat;
 }
+
+/* ---------- print textures ---------- */
+/* misregistration: the pink plate printed a touch off, like old screen-printed posters */
+.poster-type {
+  text-shadow: -.035em -.025em 0 rgba(224, 40, 126, .9), .07em .07em 0 var(--color-kajal);
+}
+/* fold creases: a poster that has been folded into quarters and opened again */
+.creased { position: relative; isolation: isolate; }
+.creased::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1; mix-blend-mode: soft-light;
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), rgba(255,255,255,.55) calc(50% - 1px), rgba(0,0,0,.35) calc(50% + 1px), transparent calc(50% + 3px)),
+    linear-gradient(180deg, transparent calc(50% - 1px), rgba(255,255,255,.5) calc(50% - 1px), rgba(0,0,0,.3) calc(50% + 1px), transparent calc(50% + 3px)),
+    linear-gradient(90deg, transparent calc(25% - 1px), rgba(255,255,255,.22) 25%, transparent calc(25% + 2px)),
+    linear-gradient(90deg, transparent calc(75% - 1px), rgba(0,0,0,.15) 75%, transparent calc(75% + 2px));
+}
+/* halftone shadow: a dotted offset instead of a solid one, like a cheap print run */
+.ht-shadow { position: relative; isolation: isolate; border: 3px solid var(--color-kajal); }
+.ht-shadow::after {
+  content: ""; position: absolute; inset: -3px; z-index: -1; transform: translate(10px, 10px);
+  background: radial-gradient(var(--color-kajal) 1.7px, transparent 2px) 0 0 / 6px 6px;
+}
+
+/* ---------- lattu hub ---------- */
+.lattu-stage { --R: 340px; height: 700px; perspective: 1700px; perspective-origin: 50% 20%; position: relative; }
+.lattu-rig { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-16deg); }
+.lattu-figure { position: absolute; width: 260px; height: 390px; left: -130px; top: -300px; transform: translateZ(0);
+  animation: wobble 2.4s ease-in-out infinite; transform-origin: 50% 94%; }
+.lattu-orbit { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: orbit 32s linear infinite; list-style: none; margin: 0; padding: 0; }
+.lattu-card { position: absolute; width: 220px; height: 150px; left: -110px; top: 0px;
+  transform: rotateY(calc(var(--i) * 72deg)) translateZ(var(--R)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lattu-stage:hover .lattu-orbit, .lattu-stage:focus-within .lattu-orbit,
+.lattu-stage:hover .lattu-spin, .lattu-stage:focus-within .lattu-spin,
+.lattu-stage:hover .lattu-figure, .lattu-stage:focus-within .lattu-figure { animation-play-state: paused; }
+.lattu-spin { animation: spin-stripes .5s linear infinite; }
+@keyframes orbit { to { transform: rotateY(-360deg); } }
+@keyframes spin-stripes { to { transform: translateX(-24px); } }
+@keyframes wobble { 0%, 100% { transform: translateZ(0) rotate(-2.5deg); } 50% { transform: translateZ(0) rotate(2.5deg); } }
+
+/* small screens and reduced motion: the lattu stands still and the cards sit in a grid */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .lattu-stage { height: auto; perspective: none; padding: 24px 20px 56px; }
+  .lattu-rig { position: static; width: auto; height: auto; transform: none; display: grid; justify-items: center; gap: 28px; }
+  .lattu-figure { position: static; width: 150px; height: 225px; animation: none; transform: none; }
+  .lattu-orbit { position: static; animation: none; transform: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 520px; }
+  .lattu-card { position: static; width: auto; height: 150px; transform: none; }
+  .lattu-spin, .lattu-whoosh { animation: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lattu-spin { animation: none; } }

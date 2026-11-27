@@ -1,6 +1,9 @@
-import { BlockPrint, Lotus, Mandala, Starburst } from "@/components/motifs";
+import Image from "next/image";
+import { BlockPrint, Lotus, Mandala, Nazar, Starburst } from "@/components/motifs";
+import LattuHub from "@/components/LattuHub";
+import TruckSign from "@/components/TruckSign";
 import AgentDemo from "@/components/AgentDemo";
-import { about, links, projects, skills } from "@/lib/content";
+import { about, projects, skills } from "@/lib/content";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -38,9 +41,10 @@ export default function Home() {
 
       <main id="top">
         {/* ---------------- Hero: the film poster ---------------- */}
-        <section className="relative overflow-hidden bg-sindoor">
+        <section className="creased relative overflow-hidden bg-sindoor">
           <BlockPrint id="curtain-l" className="absolute inset-y-0 left-0 hidden w-12 border-r-[3px] border-kajal lg:block" />
           <BlockPrint id="curtain-r" className="absolute inset-y-0 right-0 hidden w-12 border-l-[3px] border-kajal lg:block" />
+          <Nazar size={52} hang={70} title="A nazar battu keeping bad intentions away" className="absolute right-6 top-0 z-10 lg:right-20" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-24 lg:px-16">
             <div>
               <h1>
@@ -59,9 +63,15 @@ export default function Home() {
                 <a href="#demo" className="border-[3px] border-kagaz px-6 py-3 font-bold text-kagaz hover:bg-kagaz hover:text-kajal">Try to break my agent</a>
               </div>
             </div>
-            <Mandala className="mx-auto w-full max-w-[26rem] drop-shadow-[8px_8px_0_#2B1110]" />
+            <div className="relative mx-auto w-full max-w-[30rem] md:-mb-24 md:self-end">
+              <Mandala className="absolute left-1/2 top-0 w-[96%] -translate-x-1/2 drop-shadow-[8px_8px_0_#2B1110]" />
+              <Image src="/portrait.webp" alt="Priyanshu Singh, drawn as a screen-printed pop-art poster" width={760} height={867} priority
+                className="relative mx-auto mt-[20%] w-[86%] drop-shadow-[10px_0_0_#2B1110]" />
+            </div>
           </div>
         </section>
+
+        <LattuHub />
 
         {/* ---------------- About: the postage stamp ---------------- */}
         <section id="about" className="sunburst-panna scroll-mt-14">
@@ -124,8 +134,8 @@ export default function Home() {
             <p className="mt-4 max-w-[60ch] text-lg font-medium">Three production-style GenAI systems. Each one has an eval suite behind it, so the numbers below are measured, not hoped for.</p>
             <div className="mt-12 grid gap-10 md:grid-cols-3">
               {projects.map((p) => (
-                <article key={p.href} className="inked flex flex-col bg-kagaz p-3">
-                  <div className={`flex flex-1 flex-col border-[3px] border-kajal ${p.theme.ground}`}>
+                <article key={p.href} className="ht-shadow flex flex-col bg-kagaz p-3">
+                  <div className={`creased flex flex-1 flex-col border-[3px] border-kajal ${p.theme.ground}`}>
                     <BlockPrint id={`p-${p.name.join("")}`} {...p.theme.pattern} className="block h-16 border-b-[3px] border-kajal" />
                     <div className="flex flex-1 flex-col p-5 text-kagaz">
                       <h3 className="poster-type text-haldi text-[2.7rem] leading-[0.95]">
@@ -188,15 +198,11 @@ export default function Home() {
               <span lang="hi" className="poster-type block text-haldi text-[clamp(3.5rem,10vw,7.5rem)]">बात करें?</span>
               <span className="mt-3 block font-display text-[clamp(1.6rem,3.4vw,2.6rem)] font-black text-kagaz">Let’s talk about your next agent.</span>
             </h2>
-            <a href={`mailto:${links.email}`} className="mt-8 inline-block break-all font-display text-[clamp(1.3rem,3.2vw,2.3rem)] font-extrabold text-kagaz underline decoration-haldi decoration-4 underline-offset-8 hover:text-haldi">
-              {links.email}
-            </a>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a href={links.github} target="_blank" rel="noopener" className="inked bg-kagaz px-6 py-3 font-bold hover:bg-haldi">GitHub</a>
-              <a href={links.linkedin} target="_blank" rel="noopener" className="inked bg-kagaz px-6 py-3 font-bold hover:bg-haldi">LinkedIn</a>
-            </div>
           </div>
-          <div className="mx-auto mt-14 flex max-w-6xl items-end justify-between gap-2 px-5 lg:px-16" aria-hidden="true">
+          <div className="px-5">
+            <TruckSign />
+          </div>
+          <div className="mx-auto mt-40 flex max-w-6xl items-end justify-between gap-2 px-5 lg:px-16" aria-hidden="true">
             {[0.8, 1, 1.2, 1, 0.8].map((s, i) => <Lotus key={i} className="w-[18%] max-w-40" style={{ transform: `scale(${s})`, transformOrigin: "bottom" }} />)}
           </div>
         </section>

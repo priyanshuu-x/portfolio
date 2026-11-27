@@ -54,9 +54,8 @@ export function Mandala({ className = "" }: { className?: string }) {
         <circle key={i} cx="0" cy="-68" r="3" fill="#F1DFB6" transform={`rotate(${11.25 * i})`} />
       ))}
       <circle r="56" fill="#F1DFB6" stroke={INK} strokeWidth="3" />
-      {/* the guardrail: a shield with a tick */}
-      <path d="M0 -38 L30 -26 L30 2 C30 22 16 34 0 42 C-16 34 -30 22 -30 2 L-30 -26 Z" fill="#0B5D3B" stroke={INK} strokeWidth="3.5" strokeLinejoin="round" />
-      <path d="M-13 1 L-3 12 L15 -11" fill="none" stroke="#F5B21B" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+      {/* the guardrail, as a nazar battu: the charm that keeps bad intentions out */}
+      <NazarShape r={40} />
     </svg>
   );
 }
@@ -90,5 +89,85 @@ export function Starburst({ points = 16, fill = "#E0287E", rim = "#36C5D6", clas
       <div className="absolute inset-[6px]" style={{ clipPath: `polygon(${poly})`, background: fill }} />
       <div className="relative text-center">{children}</div>
     </div>
+  );
+}
+
+/** The nazar charm drawn inside another SVG, centred on 0,0. */
+function NazarShape({ r }: { r: number }) {
+  return (
+    <g>
+      <circle r={r} fill="#1E3A8A" stroke={INK} strokeWidth={r * 0.08} />
+      <circle r={r * 0.74} fill="#F7F3EA" />
+      <circle r={r * 0.52} fill="#4FA8E0" />
+      <circle r={r * 0.28} fill={INK} />
+      <circle cx={-r * 0.1} cy={-r * 0.12} r={r * 0.09} fill="#F7F3EA" />
+    </g>
+  );
+}
+
+/** A nazar battu (evil-eye charm). With `hang`, it dangles from a thread like the ones on doorways and trucks. */
+export function Nazar({ size = 56, hang = 0, className = "", title }: { size?: number; hang?: number; className?: string; title?: string }) {
+  const r = 48;
+  return (
+    <svg className={className} width={size} height={(size * (100 + hang)) / 100} viewBox={`-50 ${-50 - hang} 100 ${100 + hang}`}
+      role={title ? "img" : undefined} aria-label={title} aria-hidden={title ? undefined : true}>
+      {hang > 0 && <line x1="0" y1={-50 - hang} x2="0" y2={-r} stroke={INK} strokeWidth="3" />}
+      <NazarShape r={r} />
+    </svg>
+  );
+}
+
+/** Nimbu-mirchi: a lemon and green chillies on a thread, hung for luck on Indian shops and trucks. */
+export function NimbuMirchi({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="-30 0 60 170" aria-hidden="true" focusable="false">
+      <line x1="0" y1="0" x2="0" y2="150" stroke={INK} strokeWidth="2.5" />
+      <ellipse cx="0" cy="40" rx="17" ry="20" fill="#F5D21B" stroke={INK} strokeWidth="2.5" />
+      <path d="M-6 34 Q0 28 6 34" fill="none" stroke="#FFF3A0" strokeWidth="3" strokeLinecap="round" />
+      {[78, 102, 126].map((y, i) => (
+        <path key={y} d={`M0 ${y - 8} C ${i % 2 ? 14 : -14} ${y} ${i % 2 ? 10 : -10} ${y + 18} ${i % 2 ? 2 : -2} ${y + 26} C ${i % 2 ? -4 : 4} ${y + 14} ${i % 2 ? -2 : 2} ${y + 2} 0 ${y - 8} Z`}
+          fill="#2E8B2E" stroke={INK} strokeWidth="2.2" strokeLinejoin="round" />
+      ))}
+      <ellipse cx="0" cy="160" rx="7" ry="9" fill="#F5D21B" stroke={INK} strokeWidth="2.2" />
+    </svg>
+  );
+}
+
+/** A painted wooden lattu (spinning top). The stripes slide sideways to read as spin. */
+export function LattuTop({ className = "" }: { className?: string }) {
+  const body = "M30 78 C30 150 78 214 100 252 C122 214 170 150 170 78 Z";
+  return (
+    <svg className={className} viewBox="0 0 200 300" role="img" aria-label="A painted wooden lattu, spinning">
+      <defs>
+        <clipPath id="lattu-body"><path d={body} /></clipPath>
+      </defs>
+      <ellipse cx="100" cy="288" rx="58" ry="8" fill={INK} opacity=".28" />
+      <line x1="100" y1="250" x2="100" y2="282" stroke={INK} strokeWidth="5" strokeLinecap="round" />
+      <g clipPath="url(#lattu-body)">
+        <rect x="0" y="60" width="200" height="40" fill="#E2401F" />
+        <rect x="0" y="100" width="200" height="32" fill="#F5B21B" />
+        <rect x="0" y="132" width="200" height="30" fill="#E0287E" />
+        <rect x="0" y="162" width="200" height="34" fill="#0E7C7B" />
+        <rect x="0" y="196" width="200" height="60" fill="#F5B21B" />
+        <g className="lattu-spin">
+          {Array.from({ length: 16 }, (_, i) => (
+            <path key={i} d={`M${i * 24 - 60} 60 L${i * 24 - 30} 260`} stroke="#2B1110" strokeOpacity=".22" strokeWidth="7" />
+          ))}
+          {Array.from({ length: 16 }, (_, i) => (
+            <path key={`l${i}`} d={`M${i * 24 - 48} 60 L${i * 24 - 18} 260`} stroke="#F1DFB6" strokeOpacity=".35" strokeWidth="3" />
+          ))}
+        </g>
+        <path d="M30 78 C30 150 78 214 100 252" fill="none" stroke="#F1DFB6" strokeOpacity=".35" strokeWidth="10" />
+      </g>
+      <path d={body} fill="none" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
+      <ellipse cx="100" cy="78" rx="70" ry="17" fill="#F1DFB6" stroke={INK} strokeWidth="4" />
+      <ellipse cx="100" cy="78" rx="46" ry="10" fill="none" stroke="#E0287E" strokeWidth="4" />
+      <rect x="89" y="30" width="22" height="48" rx="8" fill="#C8873B" stroke={INK} strokeWidth="4" />
+      <rect x="85" y="26" width="30" height="12" rx="6" fill="#E2401F" stroke={INK} strokeWidth="3.5" />
+      <g className="lattu-whoosh" fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round">
+        <path d="M14 120 C2 140 4 170 22 190" />
+        <path d="M186 120 C198 140 196 170 178 190" />
+      </g>
+    </svg>
   );
 }

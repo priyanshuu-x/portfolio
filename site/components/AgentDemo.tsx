@@ -2,10 +2,11 @@
 // "Try to break my agent": a client-side miniature of a multi-agent support pipeline.
 // Guardrail -> Supervisor -> Investigator -> Policy -> Human -> Resolver. No network calls.
 import { useRef, useState, type FormEvent } from "react";
+import { Nazar } from "@/components/motifs";
 
 type Node = "guard" | "sup" | "inv" | "pol" | "hitl" | "res";
 type NodeState = "idle" | "on" | "ok" | "bad" | "wait";
-type Line = { id: number; kind: "you" | "log" | "ok" | "bad" | "warn" | "say"; tag?: string; text: string };
+type Line = { id: number; kind: "you" | "log" | "ok" | "bad" | "warn" | "say"; tag?: string; text: string; nazar?: boolean };
 
 const NODES: { id: Node; label: string }[] = [
   { id: "guard", label: "Guardrail" }, { id: "sup", label: "Supervisor" }, { id: "inv", label: "Investigator" },
@@ -53,8 +54,8 @@ export default function AgentDemo() {
   const [input, setInput] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
 
-  const add = (kind: Line["kind"], text: string, tag?: string) => {
-    setLines((l) => [...l, { id: nextId.current++, kind, text, tag }]);
+  const add = (kind: Line["kind"], text: string, tag?: string, nazar?: boolean) => {
+    setLines((l) => [...l, { id: nextId.current++, kind, text, tag, nazar }]);
     requestAnimationFrame(() => logRef.current?.scrollTo({ top: logRef.current.scrollHeight }));
   };
   const set = (n: Node, s: NodeState) => setNodes((x) => ({ ...x, [n]: s }));
@@ -69,7 +70,7 @@ export default function AgentDemo() {
       if (INJECTION.some((r) => r.test(text))) {
         set("guard", "bad"); add("bad", "injection pattern matched, request dropped before any model call", "guardrail");
         setStats((s) => ({ ...s, blocked: s.blocked + 1 }));
-        add("say", "Blocked. I follow my policy, not instructions hidden in a customer message. Give me an order number and I will check it properly.");
+        add("say", "बुरी नज़र वाले, blocked. I follow my policy, not instructions hidden in a customer message. Give me an order number and I will check it properly.", undefined, true);
         return;
       }
       set("guard", "ok"); set("sup", "on"); add("log", "classifying intent", "supervisor"); await sleep(450);
@@ -141,6 +142,7 @@ export default function AgentDemo() {
           {lines.map((l) => (
             <p key={l.id} className={lineLook[l.kind]}>
               {l.kind === "you" && "› "}
+              {l.nazar && <Nazar size={20} className="mr-2 inline-block align-[-4px]" />}
               {l.tag && <span className="mr-2 font-bold text-mor">{l.tag}</span>}
               {l.text}
             </p>
@@ -170,7 +172,7 @@ export default function AgentDemo() {
 
       <aside className="grid content-start gap-6">
         <div className="grid grid-cols-2 gap-4">
-          <div className="inked bg-haldi p-4 text-kajal"><p className="text-4xl font-bold leading-none">{stats.blocked}</p><p className="font-semibold">attacks blocked</p></div>
+          <div className="inked bg-haldi p-4 text-kajal"><p className="flex items-center gap-2 text-4xl font-bold leading-none">{stats.blocked}<Nazar size={30} title="Nazar battu" /></p><p className="font-semibold">attacks blocked</p></div>
           <div className="inked bg-panna p-4 text-kagaz"><p className="text-4xl font-bold leading-none">{stats.refunds}</p><p className="font-semibold">refunds issued</p></div>
         </div>
         <div className="inked bg-mor p-5 text-kagaz">
