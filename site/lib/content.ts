@@ -15,12 +15,13 @@ export const about = {
   ],
 };
 
+// Straight from the resume's Skills block; its long "Technical" line is split in two.
 export const skills: { title: string; tags: string[] }[] = [
-  { title: "Agents and orchestration", tags: ["LangGraph", "LangChain", "MCP", "ReAct", "Tool calling", "Human-in-the-loop"] },
-  { title: "Retrieval and RAG", tags: ["Qdrant", "pgvector", "Chroma", "FAISS", "BM25", "RRF", "Docling"] },
-  { title: "Evals and guardrails", tags: ["DeepEval", "G-Eval", "LangSmith", "Prompt-injection defence", "PII redaction"] },
-  { title: "Backend and shipping", tags: ["Python", "FastAPI", "Docker", "GitHub Actions", "PostgreSQL", "Redis", "SQL"] },
-  { title: "Models and ML", tags: ["PyTorch", "Hugging Face", "Groq", "scikit-learn", "Prompt engineering"] },
+  { title: "LLMs and agents", tags: ["LLMs", "AI Agents", "Multi-Agent Systems", "RAG", "Tool Calling", "Prompt Engineering"] },
+  { title: "Foundations", tags: ["Python", "Machine Learning", "Deep Learning", "REST APIs", "SQL"] },
+  { title: "Frameworks", tags: ["LangChain", "LangGraph", "LangSmith", "DeepEval", "PyTorch", "Hugging Face", "FastAPI", "Streamlit"] },
+  { title: "LLM APIs", tags: ["Groq", "OpenAI-compatible APIs", "Hugging Face open-source models"] },
+  { title: "Tools", tags: ["Docker", "Git", "GitHub Actions (CI/CD)", "PostgreSQL", "pgvector", "Qdrant", "Chroma", "FAISS", "Redis"] },
 ];
 
 export type Project = {

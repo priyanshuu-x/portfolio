@@ -100,12 +100,12 @@ body::after {
 }
 
 /* ---------- lattu hub ---------- */
-.lattu-stage { --R: 340px; height: 700px; perspective: 1700px; perspective-origin: 50% 20%; position: relative; }
-.lattu-rig { position: absolute; left: 50%; top: 46%; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-16deg); }
-.lattu-figure { position: absolute; width: 260px; height: 390px; left: -130px; top: -300px; transform: translateZ(0);
+.lattu-stage { --R: 300px; height: 470px; perspective: 1700px; perspective-origin: 50% 205px; position: relative; }
+.lattu-rig { position: absolute; left: 50%; top: 205px; width: 0; height: 0; transform-style: preserve-3d; transform: rotateX(-16deg); }
+.lattu-figure { position: absolute; width: 170px; height: 255px; left: -85px; top: -200px; transform: translateZ(0);
   animation: wobble 2.4s ease-in-out infinite; transform-origin: 50% 94%; }
 .lattu-orbit { position: absolute; left: 0; top: 0; transform-style: preserve-3d; animation: orbit 32s linear infinite; list-style: none; margin: 0; padding: 0; }
-.lattu-card { position: absolute; width: 220px; height: 150px; left: -110px; top: 0px;
+.lattu-card { position: absolute; width: 200px; height: 118px; left: -100px; top: 10px;
   transform: rotateY(calc(var(--i) * 72deg)) translateZ(var(--R)); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .lattu-stage:hover .lattu-orbit, .lattu-stage:focus-within .lattu-orbit,
 .lattu-stage:hover .lattu-spin, .lattu-stage:focus-within .lattu-spin,
@@ -117,11 +117,12 @@ body::after {
 
 /* small screens and reduced motion: the lattu stands still and the cards sit in a grid */
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
-  .lattu-stage { height: auto; perspective: none; padding: 24px 20px 56px; }
-  .lattu-rig { position: static; width: auto; height: auto; transform: none; display: grid; justify-items: center; gap: 28px; }
-  .lattu-figure { position: static; width: 150px; height: 225px; animation: none; transform: none; }
-  .lattu-orbit { position: static; animation: none; transform: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; width: 100%; max-width: 520px; }
-  .lattu-card { position: static; width: auto; height: 150px; transform: none; }
+  .lattu-stage { height: auto; perspective: none; padding: 8px 20px 40px; }
+  .lattu-rig { position: static; width: auto; height: auto; transform: none; display: grid; justify-items: center; gap: 20px; }
+  .lattu-figure { position: static; width: 96px; height: 144px; animation: none; transform: none; }
+  .lattu-orbit { position: static; animation: none; transform: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 520px; }
+  .lattu-card { position: static; width: auto; height: auto; min-height: 104px; transform: none; }
+  .lattu-card a { gap: 8px; }
   .lattu-spin, .lattu-whoosh { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lattu-spin { animation: none; } }
