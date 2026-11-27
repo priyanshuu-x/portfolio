@@ -107,9 +107,8 @@ export default function Home() {
                 const look = [
                   "bg-haldi text-kajal md:col-span-3",
                   "bg-sindoor text-kagaz md:col-span-3",
-                  "bg-mor text-kagaz md:col-span-2",
-                  "bg-rani text-kagaz md:col-span-2",
-                  "bg-panna text-kagaz md:col-span-2",
+                  "bg-mor text-kagaz md:col-span-3",
+                  "bg-panna text-kagaz md:col-span-3",
                 ][i];
                 return (
                   <div key={g.title} className={`inked p-6 ${look}`}>

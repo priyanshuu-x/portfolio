@@ -15,12 +15,11 @@ export const about = {
   ],
 };
 
-// Straight from the resume's Skills block; its long "Technical" line is split in two.
+// From the resume's Skills block; its long "Technical" line is split in two, and LLM APIs is left out.
 export const skills: { title: string; tags: string[] }[] = [
   { title: "LLMs and agents", tags: ["LLMs", "AI Agents", "Multi-Agent Systems", "RAG", "Tool Calling", "Prompt Engineering"] },
   { title: "Foundations", tags: ["Python", "Machine Learning", "Deep Learning", "REST APIs", "SQL"] },
   { title: "Frameworks", tags: ["LangChain", "LangGraph", "LangSmith", "DeepEval", "PyTorch", "Hugging Face", "FastAPI", "Streamlit"] },
-  { title: "LLM APIs", tags: ["Groq", "OpenAI-compatible APIs", "Hugging Face open-source models"] },
   { title: "Tools", tags: ["Docker", "Git", "GitHub Actions (CI/CD)", "PostgreSQL", "pgvector", "Qdrant", "Chroma", "FAISS", "Redis"] },
 ];
 
