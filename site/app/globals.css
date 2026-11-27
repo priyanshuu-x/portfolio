@@ -126,3 +126,50 @@ body::after {
   .lattu-spin, .lattu-whoosh { animation: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lattu-spin { animation: none; } }
+
+/* ---------- motion ---------- */
+/* Everything below is decoration. Reduced motion switches all of it off (see the end of this block). */
+
+/* hero name: each letter is stamped down like a wood block, then hops when the cursor runs over it */
+.stamp-in { display: inline-block; animation: stamp-in .6s cubic-bezier(.2, 1.5, .45, 1) both; animation-delay: calc(var(--i) * 85ms + 120ms); }
+@keyframes stamp-in {
+  0% { opacity: 0; transform: translateY(-.4em) scale(1.7) rotate(var(--r, -6deg)); }
+  45% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
+}
+.hop { display: inline-block; }
+.hop-on { animation: hop .55s cubic-bezier(.3, 1.7, .5, 1); }
+@keyframes hop {
+  0% { transform: none; }
+  35% { transform: translateY(-.2em) rotate(var(--hr, -5deg)) scale(1.08); }
+  100% { transform: none; }
+}
+
+/* projects: dealt out of a stacked deck like ganjifa cards, then fanned; the hovered card lifts and its neighbours lean away */
+@media (min-width: 768px) {
+  .deck > * { transition: transform .85s cubic-bezier(.3, 1.3, .5, 1); }
+  .deck > :nth-child(1) { transform: rotate(-2.5deg); }
+  .deck > :nth-child(2) { transform: translateY(-8px); }
+  .deck > :nth-child(3) { transform: rotate(2.5deg); }
+  .deck[data-deck="stacked"] > :nth-child(1) { transform: translate(calc(100% + 2.5rem), 40px) rotate(-7deg); }
+  .deck[data-deck="stacked"] > :nth-child(2) { transform: translateY(40px) rotate(3deg); }
+  .deck[data-deck="stacked"] > :nth-child(3) { transform: translate(calc(-100% - 2.5rem), 40px) rotate(8deg); }
+  .deck[data-deck="dealt"] > :nth-child(2) { transition-delay: .12s; }
+  .deck[data-deck="dealt"] > :nth-child(3) { transition-delay: .24s; }
+  .deck[data-deck="done"] > * { transition-duration: .5s; }
+  .deck[data-deck="done"] > :hover { transform: translateY(-16px) scale(1.02); z-index: 2; }
+  .deck[data-deck="done"] > :has(~ :hover) { transform: translateX(-8px) rotate(-3.5deg); }
+  .deck[data-deck="done"] > :hover ~ * { transform: translateX(8px) rotate(3.5deg); }
+}
+
+/* lattu: when script drives the orbit, the CSS spin steps aside */
+.lattu-stage.is-js .lattu-orbit { animation: none; }
+
+/* agent replies type out */
+.type-caret { display: inline-block; margin-left: 1px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp-in, .hop-on, .type-caret { animation: none !important; }
+  .deck > * { transition: none !important; transform: none !important; }
+}

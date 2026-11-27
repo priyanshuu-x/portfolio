@@ -1,12 +1,12 @@
 "use client";
 // "Try to break my agent": a client-side miniature of a multi-agent support pipeline.
 // Guardrail -> Supervisor -> Investigator -> Policy -> Human -> Resolver. No network calls.
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Nazar } from "@/components/motifs";
 
 type Node = "guard" | "sup" | "inv" | "pol" | "hitl" | "res";
 type NodeState = "idle" | "on" | "ok" | "bad" | "wait";
-type Line = { id: number; kind: "you" | "log" | "ok" | "bad" | "warn" | "say"; tag?: string; text: string; nazar?: boolean };
+type Line = { id: number; kind: "you" | "log" | "ok" | "bad" | "warn" | "say"; tag?: string; text: string; nazar?: boolean; typed?: boolean };
 
 const NODES: { id: Node; label: string }[] = [
   { id: "guard", label: "Guardrail" }, { id: "sup", label: "Supervisor" }, { id: "inv", label: "Investigator" },
@@ -39,6 +39,26 @@ const CHIPS = [
 ];
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** Types an agent reply out character by character. Screen readers get the whole line at once. */
+function TypeOut({ text, onTick }: { text: string; onTick: () => void }) {
+  const chars = Array.from(text);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { setN(chars.length); return; }
+    const every = Math.max(8, Math.min(22, 1100 / chars.length));
+    let i = 0;
+    const id = setInterval(() => { i++; setN(i); onTick(); if (i >= chars.length) clearInterval(id); }, every);
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [text]);
+  return (
+    <>
+      <span aria-hidden="true">{chars.slice(0, n).join("")}{n < chars.length && <span className="type-caret">▌</span>}</span>
+      <span className="sr-only">{text}</span>
+    </>
+  );
+}
+
 export default function AgentDemo() {
   const [lines, setLines] = useState<Line[]>([
     { id: 0, kind: "ok", text: "TicketPilot-lite is online. You are signed in as aarav." },
@@ -54,9 +74,10 @@ export default function AgentDemo() {
   const [input, setInput] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
 
+  const toBottom = () => logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   const add = (kind: Line["kind"], text: string, tag?: string, nazar?: boolean) => {
-    setLines((l) => [...l, { id: nextId.current++, kind, text, tag, nazar }]);
-    requestAnimationFrame(() => logRef.current?.scrollTo({ top: logRef.current.scrollHeight }));
+    setLines((l) => [...l, { id: nextId.current++, kind, text, tag, nazar, typed: kind === "say" }]);
+    requestAnimationFrame(toBottom);
   };
   const set = (n: Node, s: NodeState) => setNodes((x) => ({ ...x, [n]: s }));
   const reset = () => setNodes({ guard: "idle", sup: "idle", inv: "idle", pol: "idle", hitl: "idle", res: "idle" });
@@ -144,7 +165,7 @@ export default function AgentDemo() {
               {l.kind === "you" && "› "}
               {l.nazar && <Nazar size={20} className="mr-2 inline-block align-[-4px]" />}
               {l.tag && <span className="mr-2 font-bold text-mor">{l.tag}</span>}
-              {l.text}
+              {l.typed ? <TypeOut text={l.text} onTick={toBottom} /> : l.text}
             </p>
           ))}
           {approval && (

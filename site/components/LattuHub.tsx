@@ -1,5 +1,8 @@
+"use client";
 // The old 3D tower, reborn as a lattu: a painted spinning top with the five sections orbiting it.
-// Pure CSS 3D. Hover or focus stops the spin; reduced motion shows the cards as a still grid.
+// As you scroll past, the orbit stops and the cards fan out into one neat row under the top.
+// Hover or focus stops the spin. Phones and reduced motion get the still grid from globals.css.
+import { useEffect, useRef } from "react";
 import { LattuTop } from "@/components/motifs";
 
 const doors = [
@@ -10,9 +13,73 @@ const doors = [
   { href: "#contact", hi: "बात करें", en: "Contact", line: "Hire OK please", look: "bg-kajal text-kagaz" },
 ];
 
+const R = 300;            // orbit radius, px
+const SPIN_MS = 32000;    // one full turn
+const ROW_DROP = 78;      // how far below the orbit line the row sits
+
 export default function LattuHub() {
+  const section = useRef<HTMLElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const rig = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const sec = section.current, st = stage.current, rg = rig.current;
+    if (!sec || !st || !rg) return;
+    const cards = Array.from(st.querySelectorAll<HTMLElement>(".lattu-card"));
+    const mq = matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
+    let raf = 0, last = 0, spin = 0, visible = false, held = false;
+
+    const clear = () => {
+      st.classList.remove("is-js");
+      rg.style.transform = "";
+      cards.forEach((c) => (c.style.transform = ""));
+    };
+
+    const frame = (t: number) => {
+      raf = 0;
+      if (!visible || !mq.matches) { last = 0; return; }
+      const dt = last ? Math.min(t - last, 50) : 0;
+      last = t;
+
+      // 0 = orbit, 1 = row; runs while the section scrolls from 20% of the screen to 15% above it
+      const vh = innerHeight, top = sec.getBoundingClientRect().top;
+      const p = Math.min(1, Math.max(0, (vh * 0.2 - top) / (vh * 0.35)));
+      const e = p * p * (3 - 2 * p);
+      if (!held && p < 0.01) spin = (spin + (dt * 360) / SPIN_MS) % 360;
+
+      const gap = Math.min(222, (st.clientWidth - 48) / 5);
+      const rowScale = Math.min(1, (gap - 18) / 200);
+      const s = 1 - e * (1 - rowScale);
+      cards.forEach((c, i) => {
+        const th = ((((i * 72 - spin) % 360) + 540) % 360) - 180;
+        const rad = (th * Math.PI) / 180;
+        const x = (1 - e) * R * Math.sin(rad) + e * (i - 2) * gap;
+        const z = (1 - e) * R * Math.cos(rad);
+        c.style.transform = `translate3d(${x.toFixed(1)}px, ${(e * ROW_DROP).toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${(th * (1 - e)).toFixed(2)}deg) scale(${s.toFixed(3)})`;
+      });
+      rg.style.transform = `rotateX(${(-16 + 10 * e).toFixed(2)}deg)`;
+      raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (!raf && visible && mq.matches) raf = requestAnimationFrame(frame); };
+    const onMq = () => { if (mq.matches) { st.classList.add("is-js"); kick(); } else clear(); };
+
+    const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; kick(); });
+    const hold = () => (held = true), release = () => (held = false);
+    io.observe(sec);
+    st.addEventListener("pointerenter", hold); st.addEventListener("pointerleave", release);
+    st.addEventListener("focusin", hold); st.addEventListener("focusout", release);
+    mq.addEventListener("change", onMq);
+    onMq();
+    return () => {
+      io.disconnect(); cancelAnimationFrame(raf); mq.removeEventListener("change", onMq);
+      st.removeEventListener("pointerenter", hold); st.removeEventListener("pointerleave", release);
+      st.removeEventListener("focusin", hold); st.removeEventListener("focusout", release);
+      clear();
+    };
+  }, []);
+
   return (
-    <section aria-labelledby="lattu-h" className="sunburst-haldi relative overflow-hidden">
+    <section ref={section} aria-labelledby="lattu-h" className="sunburst-haldi relative overflow-hidden">
       <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-x-10 gap-y-3 px-5 pt-12 lg:px-16">
         <h2 id="lattu-h" className="flex flex-wrap items-center gap-x-5">
           {/* the stacked ट्टू hangs well below the baseline, so the line box gets room for it */}
@@ -22,8 +89,8 @@ export default function LattuHub() {
         <p className="max-w-[34ch] pb-4 font-medium">Point at the lattu to stop the spin, then pick where to go.</p>
       </div>
 
-      <div className="lattu-stage">
-        <div className="lattu-rig">
+      <div ref={stage} className="lattu-stage">
+        <div ref={rig} className="lattu-rig">
           <div className="lattu-figure"><LattuTop className="h-full w-full" /></div>
           <ul className="lattu-orbit">
             {doors.map((d, i) => (

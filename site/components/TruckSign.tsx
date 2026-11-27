@@ -2,26 +2,27 @@
 // with a nimbu-mirchi hung for luck.
 import { Lotus, NimbuMirchi } from "@/components/motifs";
 import { links } from "@/lib/content";
+import BulgeText from "@/components/motion/BulgeText";
 
 export default function TruckSign() {
   return (
     <div className="relative mx-auto mt-12 max-w-3xl">
       {/* outer bumper-stripe frame */}
       <div className="inked p-3" style={{ background: "repeating-linear-gradient(-45deg,#F5B21B 0 14px,#2B1110 14px 28px)" }}>
-        <div className="relative border-[3px] border-kajal bg-mor px-6 pb-8 pt-10 text-center sm:px-12">
+        <div data-bulge-host className="relative border-[3px] border-kajal bg-mor px-6 pb-8 pt-10 text-center sm:px-12">
           {/* painted corner flowers */}
           {["left-1 top-1", "right-1 top-1 -scale-x-100", "bottom-1 left-1 -scale-y-100", "bottom-1 right-1 -scale-100"].map((pos) => (
             <Lotus key={pos} className={`absolute w-16 sm:w-20 ${pos}`} />
           ))}
-          <p className="poster-type text-haldi text-[clamp(2.6rem,7vw,4.6rem)] tracking-wide">HIRE</p>
+          <p className="poster-type text-haldi text-[clamp(2.6rem,7vw,4.6rem)] tracking-wide"><BulgeText text="HIRE" /></p>
           <div className="my-3 flex items-center justify-center gap-4">
             <span className="h-[3px] w-12 bg-kajal sm:w-20" />
             <span className="grid size-[4.5rem] place-items-center rounded-full border-[3px] border-kajal bg-rani sm:size-24">
-              <span className="poster-type text-kagaz text-[2rem] sm:text-[2.6rem]">OK</span>
+              <span className="poster-type text-kagaz text-[2rem] sm:text-[2.6rem]"><BulgeText text="OK" /></span>
             </span>
             <span className="h-[3px] w-12 bg-kajal sm:w-20" />
           </div>
-          <p className="poster-type text-kagaz text-[clamp(2.2rem,6vw,4rem)] tracking-wide">PLEASE</p>
+          <p className="poster-type text-kagaz text-[clamp(2.2rem,6vw,4rem)] tracking-wide"><BulgeText text="PLEASE" /></p>
 
           <a href={`mailto:${links.email}`} className="mt-7 inline-block break-all font-display text-[clamp(1.05rem,2.6vw,1.6rem)] font-extrabold text-kagaz underline decoration-haldi decoration-4 underline-offset-8 hover:text-haldi">
             {links.email}

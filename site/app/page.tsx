@@ -3,6 +3,9 @@ import { BlockPrint, Lotus, Mandala, Nazar, Starburst } from "@/components/motif
 import LattuHub from "@/components/LattuHub";
 import TruckSign from "@/components/TruckSign";
 import AgentDemo from "@/components/AgentDemo";
+import HeroName from "@/components/motion/HeroName";
+import MarigoldTrail from "@/components/motion/MarigoldTrail";
+import ProjectDeck from "@/components/motion/ProjectDeck";
 import { about, projects, skills } from "@/lib/content";
 
 const nav = [
@@ -47,10 +50,7 @@ export default function Home() {
           <Nazar size={52} hang={70} title="A nazar battu keeping bad intentions away" className="absolute right-6 top-0 z-10 lg:right-20" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 md:grid-cols-[1.15fr_0.85fr] md:py-24 lg:px-16">
             <div>
-              <h1>
-                <span lang="hi" className="poster-type block text-haldi text-[clamp(4.25rem,12vw,9.5rem)]">प्रियांशु</span>
-                <span className="mt-4 block font-display text-[clamp(1.75rem,3.6vw,2.9rem)] font-black tracking-wide text-kagaz">PRIYANSHU SINGH</span>
-              </h1>
+              <HeroName />
               <p className="relative mt-8 max-w-xl bg-kagaz px-6 py-4 text-[clamp(1.2rem,2vw,1.45rem)] font-semibold leading-snug text-kajal inked"
                 style={{ clipPath: "polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%)", boxShadow: "none" }}>
                 I build AI agents that can’t be talked into doing something stupid.
@@ -69,6 +69,7 @@ export default function Home() {
                 className="relative mx-auto mt-[20%] w-[86%] drop-shadow-[10px_0_0_#2B1110]" />
             </div>
           </div>
+          <MarigoldTrail />
         </section>
 
         <LattuHub />
@@ -131,7 +132,7 @@ export default function Home() {
           <div className="mx-auto max-w-6xl px-5 py-20 lg:px-16">
             <Heading hi="काम" en="Projects" tone="dark" />
             <p className="mt-4 max-w-[60ch] text-lg font-medium">Three production-style GenAI systems. Each one has an eval suite behind it, so the numbers below are measured, not hoped for.</p>
-            <div className="mt-12 grid gap-10 md:grid-cols-3">
+            <ProjectDeck>
               {projects.map((p) => (
                 <article key={p.href} className="ht-shadow flex flex-col bg-kagaz p-3">
                   <div className={`creased flex flex-1 flex-col border-[3px] border-kajal ${p.theme.ground}`}>
@@ -158,7 +159,7 @@ export default function Home() {
                   </div>
                 </article>
               ))}
-            </div>
+            </ProjectDeck>
           </div>
         </section>
 
