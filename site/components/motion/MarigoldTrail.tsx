@@ -1,6 +1,6 @@
 "use client";
-// The cursor drops marigolds and rangoli dots across the hero; they tumble down and fade.
-// Mouse and trackpad only, and nothing at all under reduced motion.
+// The cursor drops marigolds and rangoli dots anywhere on the site; they tumble down and fade.
+// One fixed layer over the whole viewport. Mouse and trackpad only, nothing under reduced motion.
 import { useEffect, useRef } from "react";
 
 const FLOWER =
@@ -17,14 +17,12 @@ export default function MarigoldTrail() {
 
   useEffect(() => {
     const el = layer.current;
-    const host = el?.parentElement;
-    if (!el || !host) return;
+    if (!el) return;
     if (!matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
 
     let lx = -1e4, ly = -1e4, n = 0, live = 0;
     const onMove = (e: PointerEvent) => {
-      const r = host.getBoundingClientRect();
-      const x = e.clientX - r.left, y = e.clientY - r.top;
+      const x = e.clientX, y = e.clientY;
       if (Math.hypot(x - lx, y - ly) < 34 || live >= MAX_LIVE) return;
       lx = x; ly = y; n++;
 
@@ -48,9 +46,9 @@ export default function MarigoldTrail() {
       );
       anim.onfinish = () => { p.remove(); live--; };
     };
-    host.addEventListener("pointermove", onMove);
-    return () => host.removeEventListener("pointermove", onMove);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  return <div ref={layer} aria-hidden="true" className="pointer-events-none absolute inset-0 z-[5] overflow-hidden" />;
+  return <div ref={layer} aria-hidden="true" className="pointer-events-none fixed inset-0 z-[55] overflow-hidden" />;
 }

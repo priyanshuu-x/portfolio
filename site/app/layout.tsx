@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sarpanch, Hind } from "next/font/google";
 import "./globals.css";
+import MarigoldTrail from "@/components/motion/MarigoldTrail";
 
 // Both families come from the Indian Type Foundry and carry Latin and Devanagari,
 // so English and Hindi lettering sit together without a third typeface.
@@ -15,7 +16,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${sarpanch.variable} ${hind.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* sits above the sticky header, under the paper grain */}
+        <MarigoldTrail />
+      </body>
     </html>
   );
 }

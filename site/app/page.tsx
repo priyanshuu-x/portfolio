@@ -4,7 +4,6 @@ import LattuHub from "@/components/LattuHub";
 import TruckSign from "@/components/TruckSign";
 import AgentDemo from "@/components/AgentDemo";
 import HeroName from "@/components/motion/HeroName";
-import MarigoldTrail from "@/components/motion/MarigoldTrail";
 import ProjectDeck from "@/components/motion/ProjectDeck";
 import { about, projects, skills } from "@/lib/content";
 
@@ -69,7 +68,6 @@ export default function Home() {
                 className="relative mx-auto mt-[20%] w-[86%] drop-shadow-[10px_0_0_#2B1110]" />
             </div>
           </div>
-          <MarigoldTrail />
         </section>
 
         <LattuHub />
