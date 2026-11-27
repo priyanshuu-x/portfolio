@@ -65,7 +65,7 @@ export default function Home() {
             </div>
             <div className="relative mx-auto w-full max-w-[30rem] md:-mb-24 md:self-end">
               <Mandala className="absolute left-1/2 top-0 w-[96%] -translate-x-1/2 drop-shadow-[8px_8px_0_#2B1110]" />
-              <Image src="/portrait.webp" alt="Priyanshu Singh, drawn as a screen-printed pop-art poster" width={760} height={867} priority
+              <Image src="/portrait.webp" alt="Priyanshu Singh, drawn as a screen-printed pop-art poster" width={1000} height={1140} priority
                 className="relative mx-auto mt-[20%] w-[86%] drop-shadow-[10px_0_0_#2B1110]" />
             </div>
           </div>

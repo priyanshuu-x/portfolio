@@ -1,6 +1,6 @@
 // Contact, painted like the back of an Indian truck: "Horn OK Please" becomes "Hire OK Please",
-// with a nazar battu and nimbu-mirchi hung for luck.
-import { Lotus, Nazar, NimbuMirchi } from "@/components/motifs";
+// with a nimbu-mirchi hung for luck.
+import { Lotus, NimbuMirchi } from "@/components/motifs";
 import { links } from "@/lib/content";
 
 export default function TruckSign() {
@@ -30,12 +30,6 @@ export default function TruckSign() {
             <a href={links.github} target="_blank" rel="noopener" className="inked bg-kagaz px-6 py-2.5 font-bold text-kajal hover:bg-haldi">GitHub</a>
             <a href={links.linkedin} target="_blank" rel="noopener" className="inked bg-kagaz px-6 py-2.5 font-bold text-kajal hover:bg-haldi">LinkedIn</a>
           </div>
-
-          <p lang="hi" className="mx-auto mt-8 flex w-fit items-center gap-3 border-[3px] border-kajal bg-haldi px-4 py-1.5 font-bold text-kajal">
-            <Nazar size={28} />
-            बुरी नज़र वाले, तेरा मुँह काला
-            <Nazar size={28} />
-          </p>
         </div>
       </div>
       {/* hung for luck */}
