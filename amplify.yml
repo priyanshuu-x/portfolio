@@ -1,0 +1,22 @@
+# Amplify Hosting build for the Next.js site in site/ (static export to site/out).
+# This file overrides the build settings saved in the Amplify console.
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - nvm install 20 && nvm use 20
+        - cd site
+        - npm ci
+    build:
+      commands:
+        # the shell normally stays in site/ from preBuild; this keeps it right if it doesn't
+        - if [ -d site ]; then cd site; fi
+        - npm run build
+  artifacts:
+    baseDirectory: site/out
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - site/node_modules/**/*
