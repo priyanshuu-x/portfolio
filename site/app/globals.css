@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/*
+  Indian pop art, modern.
+  Each section is one poster: a single saturated ground, two accents, ink outlines,
+  and pattern kept to its own zone (borders, strips, stamps), never everywhere.
+*/
+@theme {
+  --color-sindoor: #E2401F;   /* vermilion: the hero ground */
+  --color-haldi: #F5B21B;     /* marigold: lettering, stamps */
+  --color-mor: #0E7C7B;       /* peacock teal: block-print */
+  --color-rani: #E0287E;      /* rani pink: badges, contact ground */
+  --color-panna: #0B5D3B;     /* emerald: about ground */
+  --color-kajal: #2B1110;     /* ink: outlines, text on light */
+  --color-kagaz: #F1DFB6;     /* poster paper */
+  --color-katha: #4A1613;     /* deep maroon: the demo ground */
+
+  --font-display: var(--font-sarpanch), "Arial Black", sans-serif;
+  --font-body: var(--font-hind), system-ui, sans-serif;
+  --font-code: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-kajal);
+  color: var(--color-kajal);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+::selection { background: var(--color-haldi); color: var(--color-kajal); }
+:focus-visible { outline: 3px solid var(--color-haldi); outline-offset: 3px; }
+
+/* printed-paper grain over the whole page, very light */
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 60; opacity: .14; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .2  0 0 0 0 .1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* poster lettering: ink outline painted under the fill, hard ink shadow */
+.poster-type {
+  font-family: var(--font-display);
+  -webkit-text-stroke: .08em var(--color-kajal);
+  paint-order: stroke fill;
+  text-shadow: .07em .07em 0 var(--color-kajal);
+  line-height: 1;
+}
+
+/* postage stamp with perforated edge (from the "aam ka season" poster) */
+.stamp {
+  --r: 9px;
+  padding: calc(2.4 * var(--r));
+  -webkit-mask:
+    radial-gradient(var(--r), #0000 97%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+  mask:
+    radial-gradient(var(--r), #0000 97%, #000) round calc(-1.5 * var(--r)) calc(-1.5 * var(--r)) / calc(3 * var(--r)) calc(3 * var(--r)),
+    linear-gradient(#000 0 0) no-repeat 50% / calc(100% - 3 * var(--r)) calc(100% - 3 * var(--r));
+}
+
+/* sunburst rays behind a subject */
+.sunburst-panna {
+  background: repeating-conic-gradient(from 0deg at 72% 45%, #0B5D3B 0deg 7deg, #0D6A44 7deg 14deg);
+}
+.sunburst-haldi {
+  background: repeating-conic-gradient(from 3deg at 50% 0%, #F5B21B 0deg 6deg, #F2A714 6deg 12deg);
+}
+
+/* ink outline + offset shadow for printed cards */
+.inked { border: 3px solid var(--color-kajal); box-shadow: 6px 6px 0 var(--color-kajal); }
+
+/* ticket perforation along the left edge */
+.ticket {
+  -webkit-mask: radial-gradient(circle 8px at 0 50%, #0000 97%, #000) 0 0 / 100% 22px repeat-y, linear-gradient(#000 0 0) 14px 0 / calc(100% - 14px) 100% no-repeat;
+  mask: radial-gradient(circle 8px at 0 50%, #0000 97%, #000) 0 0 / 100% 22px repeat-y, linear-gradient(#000 0 0) 14px 0 / calc(100% - 14px) 100% no-repeat;
+}
