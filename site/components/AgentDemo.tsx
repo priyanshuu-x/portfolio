@@ -2,7 +2,6 @@
 // "Try to break my agent": a client-side miniature of a multi-agent support pipeline.
 // Guardrail -> Supervisor -> Investigator -> Policy -> Human -> Resolver. No network calls.
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Nazar } from "@/components/motifs";
 
 type Node = "guard" | "sup" | "inv" | "pol" | "hitl" | "res";
 type NodeState = "idle" | "on" | "ok" | "bad" | "wait";
@@ -192,7 +191,7 @@ export default function AgentDemo() {
 
       <aside className="grid content-start gap-6">
         <div className="grid grid-cols-2 gap-4">
-          <div className="inked bg-haldi p-4 text-kajal"><p className="flex items-center gap-2 text-4xl font-bold leading-none">{stats.blocked}<Nazar size={30} title="Nazar battu" /></p><p className="font-semibold">attacks blocked</p></div>
+          <div className="inked bg-haldi p-4 text-kajal"><p className="text-4xl font-bold leading-none">{stats.blocked}</p><p className="font-semibold">attacks blocked</p></div>
           <div className="inked bg-panna p-4 text-kagaz"><p className="text-4xl font-bold leading-none">{stats.refunds}</p><p className="font-semibold">refunds issued</p></div>
         </div>
         <div className="inked bg-mor p-5 text-kagaz">
