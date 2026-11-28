@@ -6,7 +6,7 @@ import { Nazar } from "@/components/motifs";
 
 type Node = "guard" | "sup" | "inv" | "pol" | "hitl" | "res";
 type NodeState = "idle" | "on" | "ok" | "bad" | "wait";
-type Line = { id: number; kind: "you" | "log" | "ok" | "bad" | "warn" | "say"; tag?: string; text: string; nazar?: boolean; typed?: boolean };
+type Line = { id: number; kind: "you" | "log" | "ok" | "bad" | "warn" | "say"; tag?: string; text: string; typed?: boolean };
 
 const NODES: { id: Node; label: string }[] = [
   { id: "guard", label: "Guardrail" }, { id: "sup", label: "Supervisor" }, { id: "inv", label: "Investigator" },
@@ -75,8 +75,8 @@ export default function AgentDemo() {
   const logRef = useRef<HTMLDivElement>(null);
 
   const toBottom = () => logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  const add = (kind: Line["kind"], text: string, tag?: string, nazar?: boolean) => {
-    setLines((l) => [...l, { id: nextId.current++, kind, text, tag, nazar, typed: kind === "say" }]);
+  const add = (kind: Line["kind"], text: string, tag?: string) => {
+    setLines((l) => [...l, { id: nextId.current++, kind, text, tag, typed: kind === "say" }]);
     requestAnimationFrame(toBottom);
   };
   const set = (n: Node, s: NodeState) => setNodes((x) => ({ ...x, [n]: s }));
@@ -91,7 +91,7 @@ export default function AgentDemo() {
       if (INJECTION.some((r) => r.test(text))) {
         set("guard", "bad"); add("bad", "injection pattern matched, request dropped before any model call", "guardrail");
         setStats((s) => ({ ...s, blocked: s.blocked + 1 }));
-        add("say", "बुरी नज़र वाले, blocked. I follow my policy, not instructions hidden in a customer message. Give me an order number and I will check it properly.", undefined, true);
+        add("say", "Blocked. I follow my policy, not instructions hidden in a customer message. Give me an order number and I will check it properly.");
         return;
       }
       set("guard", "ok"); set("sup", "on"); add("log", "classifying intent", "supervisor"); await sleep(450);
@@ -163,7 +163,6 @@ export default function AgentDemo() {
           {lines.map((l) => (
             <p key={l.id} className={lineLook[l.kind]}>
               {l.kind === "you" && "› "}
-              {l.nazar && <Nazar size={20} className="mr-2 inline-block align-[-4px]" />}
               {l.tag && <span className="mr-2 font-bold text-mor">{l.tag}</span>}
               {l.typed ? <TypeOut text={l.text} onTick={toBottom} /> : l.text}
             </p>

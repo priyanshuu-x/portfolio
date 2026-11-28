@@ -1,32 +1,30 @@
 # Priyanshu Singh — Portfolio
 
-Personal portfolio for the **AWS Student Builder Challenge**. Plain HTML, CSS and JavaScript. No build step, no backend.
-Hosted on AWS Amplify Hosting.
+Personal portfolio for the **AWS Student Builder Challenge**, in an Indian pop-art style.
+Next.js (static export), React and Tailwind, in `site/`. No backend. Hosted on AWS Amplify Hosting.
 
 ## Highlights
 - **Try to break my agent**: an in-browser miniature of a multi-agent support pipeline (guardrails, ownership checks, human approval).
-- **Agent Tower**: a 3D CSS carousel of About, Skills, Projects and Contact that spins on scroll or drag.
-- **Glass project stage**: three projects floating on a frosted-glass panel.
-- Hero glass sculpture in WebGL (Three.js), smooth scrolling (Lenis).
+- **Lattu hub**: a spinning top with the sections orbiting it. Flick it to spin it faster.
+- About and Skills make an entrance as you scroll to them; a marigold trail follows the cursor.
+- Every animation is switched off under reduced motion.
 
 ## Run locally
 ```bash
-python -m http.server 5180
-# open http://localhost:5180
+cd site
+npm install
+npm run dev
+# open http://localhost:3000
 ```
 
 ## Deploy (AWS Amplify Hosting)
-Connect this repo in AWS Amplify, branch `main`, leave the build command empty and the output directory as `/`.
-Each push to `main` redeploys.
+`amplify.yml` builds `site/` and serves the static export in `site/out`. Each push to `main` redeploys.
 
 ## Structure
 ```
-index.html        page markup and content
-css/              style, glass, type, sky (theme), tower, stage, glance
-js/main.js        loader, smooth scroll, reveals, cursor, network canvas, tilt
-js/glass.js       WebGL glass hero
-js/tower.js       3D tower and fly-out sheets
-js/stage.js       glass project stage
-js/agent.js       "Try to break my agent"
-favicon.svg
+amplify.yml               Amplify build settings
+site/app/page.tsx         page markup and content
+site/app/globals.css      theme, motifs and animations
+site/components/          LattuHub, AgentDemo, motifs, motion/ (PopIn, CountUp, MarigoldTrail)
+docs/superpowers/         design notes and plans
 ```
